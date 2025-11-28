@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рельеф, климат, полезные ископаемые</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="page-title">Рельеф, климат, недра</h1>
+    <div class="lang-switch">
+      <button onclick="setLang('ru')" id="btn-ru">Рус</button>
+      <button onclick="setLang('be')" id="btn-be">Бел</button>
+    </div>
+  </header>
+
+  <main class="detail">
+
+    <!-- Блок 1: Рельеф -->
+    <section class="topic-section">
+      <img src="images/1.jpg" alt="Карта рельефа Беларуси" class="topic-img">
+      <p id="desc-relief" class="text-block"></p>
+    </section>
+
+    <!-- Блок 2: Климат -->
+    <section class="topic-section">
+      <img src="images/8.png" alt="Карта температур Беларуси" class="topic-img">
+      <p id="desc-climate" class="text-block"></p>
+    </section>
+
+    <!-- Блок 3: Полезные ископаемые -->
+    <section class="topic-section">
+      <img src="images/7.png" alt="Полезные ископаемые Беларуси" class="topic-img">
+      <p id="desc-minerals" class="text-block"></p>
+    </section>
+
+    <a href="index.html" class="back-link">← Назад к памятникам</a>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const texts = {
+      ru: {
+        title: "Рельеф, климат, недра",
+        relief: "Рельеф Беларуси — это холмистая равнина, сформированная ледником. В Лидском районе преобладают низменности и узкие долины рек. На карте видны высоты: от 100 м (зелёный) до более 300 м (коричневый).",
+        climate: "Климат умеренно-континентальный. Средняя годовая температура в Лиде — около +6°C. Зимой — −4…−6°C, летом — +18…+22°C. На карте видны зоны: южнее — теплее, севернее — холоднее.",
+        minerals: "В недрах Лидчины находятся торф, строительные глины, пески и бедные железные руды. Алмазов и золота в Беларуси нет. Коллаж показывает: гранит, торф, калий, железную руду, песок и мрамор."
+      },
+      be: {
+        title: "Рэльеф, клімат, надры",
+        relief: "Рэльеф Беларусі — гэта ўзгорыстая раўніна, сфарміраваная ледавіком. У Лідскім раёне пераважаюць нізіны і вузкія даліны рэк. На карце бачны вышыні: ад 100 м (зялёны) да больш за 300 м (карычневы).",
+        climate: "Клімат умерана-кантынентальны. Сярэдняя гадавая тэмпература ў Лідзе — каля +6°C. Зімой — −4…−6°C, летам — +18…+22°C. На карце бачныя зоны: паўднёвей — цяплей, паўночней — халадней.",
+        minerals: "У надрах Лідчыны знаходзяцца торф, будаўнічыя гліны, пяскі і бедныя жалезныя руды. Алмазаў і золата ў Беларусі няма. Колаж паказвае: граніт, торф, калій, жалезную руду, песак і мармар."
+      }
+    };
+
+    function initializePage(texts) {
+      const lang = localStorage.getItem('lang') || 'ru';
+      applyLanguage(lang);
+      document.getElementById('page-title').textContent = texts[lang].title;
+      document.getElementById('desc-relief').textContent = texts[lang].relief;
+      document.getElementById('desc-climate').textContent = texts[lang].climate;
+      document.getElementById('desc-minerals').textContent = texts[lang].minerals;
+    }
+
+    initializePage(texts);
+  </script>
+</body>
+</html>
